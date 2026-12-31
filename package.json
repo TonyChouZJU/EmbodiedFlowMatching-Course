@@ -1,0 +1,44 @@
+{
+  "name": "embodiedflowmatching-course",
+  "version": "1.0.0",
+  "description": "FlowLab 具身智能 Flow Matching 交互课程",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.mjs",
+    "deploy": "npm test && npm run build && gh-pages --dist dist --nojekyll",
+    "format": "prettier --write src tests/*.mjs vite.config.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TonyChouZJU/EmbodiedFlowMatching-Course.git"
+  },
+  "keywords": [],
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/TonyChouZJU/EmbodiedFlowMatching-Course/issues"
+  },
+  "homepage": "https://github.com/TonyChouZJU/EmbodiedFlowMatching-Course#readme",
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.2",
+    "@fontsource/jetbrains-mono": "^6.0.2",
+    "katex": "^0.19.6",
+    "lucide-react": "^1.98.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/katex": "^0.16.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.188.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "gh-pages": "^6.3.0",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  },
+  "private": true
+}

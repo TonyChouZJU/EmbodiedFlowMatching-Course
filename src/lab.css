@@ -1,0 +1,158 @@
+.lab {
+  background: var(--surface);
+}
+.lab header {
+  font-size: 15px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px 10px 20px;
+  border-bottom: 1px solid var(--border);
+}
+.lab header > svg {
+  color: var(--mint);
+}
+.lab header button {
+  margin-left: auto;
+}
+.labgrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(264px, 30%);
+  min-height: 306px;
+}
+.plot {
+  position: relative;
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(#7f9fca32 0.7px, transparent 1px) center / 20px 20px,
+    radial-gradient(ellipse at 48% 45%, #142237, #0b111c 80%);
+}
+.plot > svg {
+  width: 100%;
+  max-height: 392px;
+}
+.knobs {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 22px;
+  border-left: 1px solid var(--border);
+  color: var(--sub);
+}
+.knobs label,
+.trainstat,
+.readout {
+  font-size: 13px;
+}
+.knobs label span {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.knobs b {
+  font-weight: 500;
+  color: var(--mint);
+  font-family: Jet, Inter, sans-serif;
+}
+.readout {
+  padding: 14px 16px;
+  border-radius: 9px;
+  background: var(--subtle);
+  color: var(--copy);
+}
+.readout b {
+  display: block;
+  margin-top: 8px;
+  font-size: 15px;
+}
+.choices {
+  display: flex;
+  gap: 6px;
+}
+.choices button {
+  flex: 1;
+  padding: 10px 4px;
+  font-size: 13px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+}
+.choices button.active,
+.choices button:hover {
+  color: var(--mint);
+  border-color: var(--mint);
+  background: var(--subtle);
+}
+.caption {
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+  line-height: 1.7;
+  padding: 14px 20px;
+  color: var(--sub);
+}
+.armStage {
+  position: absolute;
+  inset: 0;
+}
+.armHost {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+  touch-action: none;
+}
+.armHost:active {
+  cursor: grabbing;
+}
+.armStage small {
+  position: absolute;
+  bottom: 15px;
+  left: 16px;
+  display: flex;
+  align-items: center;
+  color: #c4d0e7;
+  gap: 8px;
+  pointer-events: none;
+}
+@media (max-width: 1140px) {
+  .knobs {
+    padding: 17px;
+    gap: 17px;
+  }
+  .labgrid {
+    grid-template-columns: minmax(0, 1fr) 235px;
+  }
+}
+@media (max-width: 740px) {
+  .labgrid {
+    display: flex;
+    flex-direction: column;
+  }
+  .knobs {
+    border-top: 1px solid var(--border);
+    border-left: none;
+    gap: 14px;
+  }
+  .plot {
+    min-height: 190px;
+  }
+  .plot:has(.armStage) {
+    min-height: 265px;
+  }
+  .readout {
+    padding: 12px;
+  }
+  .caption {
+    font-size: 13px;
+    padding: 12px 16px;
+  }
+  .lab header {
+    font-size: 14px;
+    padding: 7px 12px;
+  }
+  .knobs input {
+    height: 6px;
+  }
+}
