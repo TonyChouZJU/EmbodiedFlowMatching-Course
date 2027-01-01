@@ -1,3 +1,4 @@
+import { extensions } from './extensions.ts'
 export const chapters = [
   '直觉入门',
   '数学基础',
@@ -5,10 +6,12 @@ export const chapters = [
   '具身智能中的流匹配',
   'AI 应用与项目实战',
   '训练与部署',
+  '流匹配算法演进',
+  '工程加速与优化',
 ]
-export const levels = ['零基础', '基础', '进阶', '进阶', '实战', '实战']
+export const levels = ['零基础', '基础', '进阶', '进阶', '实战', '实战', '进阶', '实战']
 export type Section = [title: string, paragraph: string, formula?: string, symbols?: string]
-type Lesson = {
+export type Lesson = {
   id: string
   title: string
   short?: string
@@ -598,7 +601,7 @@ export const lessons: Lesson[] = [
       ],
       [
         '最后才是受控硬件验证',
-        '用实测高分位端到端延迟验证预算并保留冗余。先在隔离环境中空载、低速测试。独立于策略设置关节限位、速度上限、碰撞监测、超时安全停机与人工急停。时间充足也不能替代安全验证。\n**结课任务** 选择第五章的一个项目，写下观测字段、动作矩阵形状、噪声端的时间约定与重规划频率。用三组采样步数记录仿真成功率和延迟，再说明采用哪一组以及理由。可以用本页笔记保存自己的方案。',
+        '用实测高分位端到端延迟验证预算并保留冗余。先在隔离环境中空载、低速测试。独立于策略设置关节限位、速度上限、碰撞监测、超时安全停机与人工急停。时间充足也不能替代安全验证。\n**阶段任务** 选择第五章的一个项目，写下观测字段、动作矩阵形状、噪声端的时间约定与重规划频率。用三组采样步数记录仿真成功率和延迟，再说明采用哪一组以及理由。可以用本页笔记保存自己的方案。',
       ],
     ],
     quiz: [
@@ -608,6 +611,7 @@ export const lessons: Lesson[] = [
       '模型与延迟指标无法覆盖所有设备风险。限位、急停与异常处理必须独立验证。',
     ],
   },
+  ...extensions,
 ]
 
 export const chapterOf = (index: number) => Number(lessons[index].id.split('.')[0]) - 1

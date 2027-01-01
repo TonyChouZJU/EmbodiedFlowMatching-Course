@@ -1,3 +1,4 @@
+import { AdvancedLab } from './AdvancedLab'
 import { lazy, Suspense, useState, useRef, type ReactNode } from 'react'
 import { Activity, RotateCcw } from 'lucide-react'
 import {
@@ -809,7 +810,7 @@ export default function Lab({ id, title }: { id: string; title: string }) {
           <RotateCcw size={18} />
         </button>
       </header>
-      <Experiment id={id} key={key} />
+      {Number(id) >= 7 ? <AdvancedLab id={id} key={key} /> : <Experiment id={id} key={key} />}
     </section>
   )
 }

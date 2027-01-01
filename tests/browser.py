@@ -53,16 +53,27 @@ with sync_playwright() as p:
     page.keyboard.press('Enter')
     assert 'SmolVLA' in css('h1').inner_text()
     button('交互实验室').click()
-    assert css('.result').count() == 18
+    assert css('.result').count() == 28
     css('.result').first.click()
     button('取消收藏').click()
     css('.complete').click()
     assert css('input[type=range]').count()
+    button('研究导读').click()
+    assert css('.publication').count() == 43
+    button('项目与代码').click()
+    page.get_by_label('检索研究资料').fill('TorchCFM')
+    assert css('.publication').count() == 1
+    css('.publication button').click()
+    assert page.url.endswith('#/7.3')
+    page.go_back()
+    css('.gateway').first.click()
+    assert page.url.endswith('#/7.1')
     for width in [1440,390]:
         page.set_viewport_size({'width':width,'height':900})
         page.goto(base+'#/1.1')
+        css('.flow').wait_for()
         page.evaluate('window.scrollTo(0,0)')
-        for i in range(18):
+        for i in range(28):
             if i:
                 css('.readout').wait_for()
             if i==1:
@@ -78,6 +89,30 @@ with sync_playwright() as p:
                 page.mouse.down()
                 page.mouse.move(box['x']+180,box['y']+130,steps=3)
                 page.mouse.up()
+            if i==18:
+                css('.years button').first.click()
+                assert '2018' in css('.readout').inner_text()
+                css('.years button').last.click()
+                assert '2026' in css('.readout').inner_text()
+            if i==20:
+                savings = css('.readout').inner_text()
+                button('配对 B').click()
+                assert css('.readout').inner_text() != savings
+            if i==23:
+                button('固定平台').click()
+                css('.numbers summary').click()
+                page.get_by_label('逐次请求延迟').fill('10, 50, 20, 30, 100,')
+                assert 'P95 100 ms' in css('.numbers div').inner_text()
+            if i==24:
+                with page.expect_download() as pending:
+                    css('a[download]').click()
+                assert 'def make_sampler(' in pending.value.path().read_text()
+            if i==26:
+                button('指数引导').click()
+                assert '3 步 / 0 步' in css('.readout').inner_text()
+            if i==27:
+                button('冻结骨干').click()
+                assert '不更新' in css('.readout').inner_text()
             for item in css('input[type=range]').all():
                 item.press('End')
             if i==16:
@@ -93,7 +128,7 @@ with sync_playwright() as p:
             if i:
                 button('重置实验').click()
             css('footer .primary').click()
-        assert '18 / 18' in css('dialog h3').first.inner_text()
+        assert '28 / 28' in css('dialog h3').first.inner_text()
         button('关闭').click()
         if width==390:
             button('切换课程目录').click()

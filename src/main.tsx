@@ -2,6 +2,7 @@ import { createRoot } from 'react-dom/client'
 import { useState, useEffect, useRef, lazy, Suspense, Fragment, type ReactNode } from 'react'
 import {
   BookOpen,
+  LibraryBig,
   FlaskConical,
   BookMarked,
   Sun,
@@ -35,6 +36,7 @@ import { chapters, lessons, chapterOf, type Section } from './course'
 import { practice } from './practice'
 import { Flow } from './Flow'
 import './style.css'
+import { Research, Credits } from './Research'
 const Lab = lazy(() => import('./Lab'))
 const repo = 'https://github.com/TonyChouZJU/EmbodiedFlowMatching-Course'
 type Panel = '搜索课程' | '学习笔记' | '交互实验室' | '公式手册' | '我的收藏' | '学习报告'
@@ -205,6 +207,7 @@ function Github() {
 }
 function App() {
   const [idx, setIdx] = useState(getIndex)
+  const [research, setResearch] = useState(location.hash === '#/research')
   const [light, setLight] = useSaved('light', false)
   const [done, complete] = useSaved<number[]>('done', [])
   const [stars, star] = useSaved<number[]>('stars', [])
@@ -212,7 +215,7 @@ function App() {
   const [answers, answer] = useSaved<Record<number, number>>('answers', {})
   const [fold, setFold] = useState(false),
     [mobile, setMobile] = useState(false)
-  const [open, openCh] = useState([0, 1, 2, chapterOf(idx)].filter((i, j, a) => a.indexOf(i) === j))
+  const [open, openCh] = useState([0, 1, chapterOf(idx)].filter((i, j, a) => a.indexOf(i) === j))
   const [panel, setPanel] = useState<Panel | null>(null)
   const [query, search] = useState('')
   const [tab, switchTab] = useState(false)
@@ -227,7 +230,15 @@ function App() {
     switchTab(false)
     setMobile(false)
   }
+  function openResearch() {
+    if (location.hash !== '#/research') history.pushState(null, '', '#/research')
+    setResearch(true)
+    setFold(false)
+    show(null)
+    window.scrollTo(0, 0)
+  }
   function go(i: number) {
+    setResearch(false)
     const hash = '#/' + lessons[i].id
     if (location.hash !== hash) history.pushState(null, '', hash)
     setIdx(i)
@@ -236,7 +247,7 @@ function App() {
     openCh((prev) => (prev.includes(chapterOf(i)) ? prev : prev.concat(chapterOf(i))))
   }
   useEffect(() => {
-    const pop = () => go(getIndex())
+    const pop = () => (location.hash === '#/research' ? openResearch() : go(getIndex()))
     const key = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k' && !document.querySelector('.full')) {
         e.preventDefault()
@@ -252,7 +263,7 @@ function App() {
     }
   }, [])
   useEffect(() => {
-    document.title = current.title + ' · FlowLab 具身智能交互课程'
+    document.title = (research ? '研究导读' : current.title) + ' · FlowLab 具身智能交互课程'
     const row = selected.current,
       contents = row?.closest('.contents')
     if (row && contents) {
@@ -260,7 +271,7 @@ function App() {
         b = contents.getBoundingClientRect()
       if (a.bottom > b.bottom || a.top < b.top) contents.scrollTop += a.top - b.top - b.height / 2
     }
-  }, [idx, mobile, fold])
+  }, [idx, mobile, fold, research])
   const results = lessons
     .map((l, i) => ({ l, i }))
     .filter(({ l, i }) => {
@@ -310,7 +321,7 @@ function App() {
   const nav = (
     <>
       <button
-        className="active"
+        className={research ? '' : 'active'}
         onClick={() => {
           go(idx)
           setFold(false)
@@ -326,6 +337,9 @@ function App() {
       <button onClick={() => show('公式手册')}>
         <BookMarked />
         公式手册
+      </button>
+      <button className={research ? 'active' : ''} onClick={openResearch}>
+        <LibraryBig /> 研究导读
       </button>
     </>
   )
@@ -396,7 +410,7 @@ function App() {
         <div className="contents">
           <nav>{nav}</nav>
           {chapters.map((name, c) => (
-            <div className={'group ' + (chapter === c ? 'current' : '')} key={name}>
+            <div className={'group ' + (!research && chapter === c ? 'current' : '')} key={name}>
               <button
                 className="chapter"
                 onClick={() => openCh(toggle(open, c))}
@@ -411,13 +425,15 @@ function App() {
                   (l, i) =>
                     chapterOf(i) === c && (
                       <button
-                        ref={idx === i ? selected : null}
+                        ref={!research && idx === i ? selected : null}
                         className={
-                          'lesson ' + (idx === i ? 'chosen ' : '') + (done.includes(i) ? 'finished' : '')
+                          'lesson ' +
+                          (!research && idx === i ? 'chosen ' : '') +
+                          (done.includes(i) ? 'finished' : '')
                         }
                         key={l.id}
                         onClick={() => go(i)}
-                        aria-current={idx === i ? 'step' : undefined}
+                        aria-current={!research && idx === i ? 'step' : undefined}
                       >
                         <i>{done.includes(i) && <Check size={10} strokeWidth={3} />}</i>
                         <span>{l.id}</span>
@@ -445,129 +461,137 @@ function App() {
         </div>
       </aside>
       <main>
-        <article>
-          <div className="meta">
-            {fold && (
-              <button
-                className="icon unfold"
-                title="展开侧栏"
-                aria-label="展开侧栏"
-                onClick={() => setFold(false)}
-              >
-                <PanelLeftOpen />
-              </button>
-            )}
-            <span className="eyebrow">第 {pad(chapter + 1)} 章</span>
-            <ChevronRight size={14} />
-            <span>{chapters[chapter]}</span>
-            <i />
-            <span className="duration">
-              <Clock3 size={15} />
-              {current.minutes} 分钟
-            </span>
-            <div className="actions">
-              {notesButton}
-              <button
-                onClick={() => star(toggle(stars, idx))}
-                className={isSaved ? 'on' : ''}
-                aria-label={isSaved ? '取消收藏' : '收藏本课'}
-                title={isSaved ? '取消收藏' : '收藏本课'}
-              >
-                <Bookmark size={18} fill={isSaved ? 'currentColor' : 'none'} />
-              </button>
-            </div>
-          </div>
-          <h1>{current.title}</h1>
-          <p className="intro">{current.intro}</p>
-          {idx === 0 ? (
-            <Flow />
-          ) : (
-            <Suspense fallback={<div className="loading">正在准备交互实验…</div>}>
-              <Lab key={idx} id={current.id} title={current.lab} />
-            </Suspense>
-          )}
-          {current.sections.map(([heading, body, eq], i) =>
-            current.id === '1.2' && i === 2 ? (
-              <details key={heading} className="copy">
-                <summary>{heading}</summary>
-                <Rich text={body} />
-                <Formula s={current.sections[i]} />
-              </details>
-            ) : (
-              <section className="copy" key={heading}>
-                <h2>
-                  {i === 0 ? <Lightbulb /> : eq ? <Sigma /> : <FileText />}
-                  {heading}
-                </h2>
-                <Rich text={body} />
-                {eq && <Formula s={current.sections[i]} />}
-              </section>
-            ),
-          )}
-          {current.code && <Code code={current.code} />}
-          {project && (
-            <section className="copy practicum">
-              <h2>
-                <FlaskConical />
-                {project.title}
-              </h2>
-              <Rich text={project.description} />
-              <Code code={project.code} language={project.language} />
-              {project.link ? (
-                <a href={project.link[1]} target="_blank" rel="noreferrer">
-                  {project.link[0]}
-                  <ExternalLink size={15} />
-                </a>
-              ) : (
-                <a href="./toy_policy.py" download>
-                  下载实验脚本 toy_policy.py
-                  <ArrowRight size={16} />
-                </a>
+        {research ? (
+          <Research go={go} />
+        ) : (
+          <article>
+            <div className="meta">
+              {fold && (
+                <button
+                  className="icon unfold"
+                  title="展开侧栏"
+                  aria-label="展开侧栏"
+                  onClick={() => setFold(false)}
+                >
+                  <PanelLeftOpen />
+                </button>
               )}
-            </section>
-          )}
-          {current.links && (
-            <div className="sources">
-              <h3>论文与项目资料</h3>
-              {current.links.map(([label, url]) => (
-                <a href={url} target="_blank" rel="noreferrer" key={url}>
-                  {label}
-                  <ExternalLink size={14} />
-                </a>
-              ))}
+              <span className="eyebrow">第 {pad(chapter + 1)} 章</span>
+              <ChevronRight size={14} />
+              <span>{chapters[chapter]}</span>
+              <i />
+              <span className="duration">
+                <Clock3 size={15} />
+                {current.minutes} 分钟
+              </span>
+              <div className="actions">
+                {notesButton}
+                <button
+                  onClick={() => star(toggle(stars, idx))}
+                  className={isSaved ? 'on' : ''}
+                  aria-label={isSaved ? '取消收藏' : '收藏本课'}
+                  title={isSaved ? '取消收藏' : '收藏本课'}
+                >
+                  <Bookmark size={18} fill={isSaved ? 'currentColor' : 'none'} />
+                </button>
+              </div>
             </div>
-          )}
-          <Quiz
-            idx={idx}
-            answer={answers[idx] === -1 ? undefined : answers[idx]}
-            choose={(n) => answer({ ...answers, [idx]: n })}
-          />
-          <footer>
-            <button className="textbtn" disabled={!idx} onClick={() => go(idx - 1)}>
-              <ArrowLeft />
-              上一节
-            </button>
-            <button
-              className="complete"
-              aria-pressed={done.includes(idx)}
-              onClick={() => complete(toggle(done, idx))}
-            >
-              <CircleCheck />
-              {done.includes(idx) ? '已学完' : '标记为学完'}
-            </button>
-            <button
-              className="primary"
-              onClick={() => {
-                if (!done.includes(idx)) complete([...done, idx])
-                if (idx === lessons.length - 1) show('学习报告')
-                else go(idx + 1)
-              }}
-            >
-              {idx === lessons.length - 1 ? '完成课程' : done.includes(idx) ? '下一节' : '学完并继续'}
-              <ArrowRight />
-            </button>
-          </footer>
-        </article>
+            <h1>{current.title}</h1>
+            <p className="intro">{current.intro}</p>
+            {idx === 0 ? (
+              <Flow />
+            ) : (
+              <Suspense fallback={<div className="loading">正在准备交互实验…</div>}>
+                <Lab key={idx} id={current.id} title={current.lab} />
+              </Suspense>
+            )}
+            {idx !== 0 && <Credits id={current.id} />}
+            {current.sections.map(([heading, body, eq], i) =>
+              current.id === '1.2' && i === 2 ? (
+                <details key={heading} className="copy">
+                  <summary>{heading}</summary>
+                  <Rich text={body} />
+                  <Formula s={current.sections[i]} />
+                </details>
+              ) : (
+                <section className="copy" key={heading}>
+                  <h2>
+                    {i === 0 ? <Lightbulb /> : eq ? <Sigma /> : <FileText />}
+                    {heading}
+                  </h2>
+                  <Rich text={body} />
+                  {eq && <Formula s={current.sections[i]} />}
+                </section>
+              ),
+            )}
+            {idx === 0 && <Credits id={current.id} />}
+            {current.code && <Code code={current.code} />}
+            {project && (
+              <section className="copy practicum">
+                <h2>
+                  <FlaskConical />
+                  {project.title}
+                </h2>
+                <Rich text={project.description} />
+                <Code code={project.code} language={project.language} />
+                {project.link ? (
+                  <a href={project.link[1]} target="_blank" rel="noreferrer">
+                    {project.link[0]}
+                    <ExternalLink size={15} />
+                  </a>
+                ) : (
+                  project.download && (
+                    <a href={'./' + project.download} download>
+                      下载实验脚本 {project.download}
+                      <ArrowRight size={16} />
+                    </a>
+                  )
+                )}
+              </section>
+            )}
+            {current.links && (
+              <div className="sources">
+                <h3>论文与项目资料</h3>
+                {current.links.map(([label, url]) => (
+                  <a href={url} target="_blank" rel="noreferrer" key={url}>
+                    {label}
+                    <ExternalLink size={14} />
+                  </a>
+                ))}
+              </div>
+            )}
+            <Quiz
+              idx={idx}
+              answer={answers[idx] === -1 ? undefined : answers[idx]}
+              choose={(n) => answer({ ...answers, [idx]: n })}
+            />
+            <footer>
+              <button className="textbtn" disabled={!idx} onClick={() => go(idx - 1)}>
+                <ArrowLeft />
+                上一节
+              </button>
+              <button
+                className="complete"
+                aria-pressed={done.includes(idx)}
+                onClick={() => complete(toggle(done, idx))}
+              >
+                <CircleCheck />
+                {done.includes(idx) ? '已学完' : '标记为学完'}
+              </button>
+              <button
+                className="primary"
+                onClick={() => {
+                  if (!done.includes(idx)) complete([...done, idx])
+                  if (idx === lessons.length - 1) show('学习报告')
+                  else go(idx + 1)
+                }}
+              >
+                {idx === lessons.length - 1 ? '完成课程' : done.includes(idx) ? '下一节' : '学完并继续'}
+                <ArrowRight />
+              </button>
+            </footer>
+          </article>
+        )}
       </main>
       {panel && (
         <Modal name={panel} close={() => show(null)}>
