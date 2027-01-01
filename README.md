@@ -1,8 +1,8 @@
 # FlowLab · 具身智能 Flow Matching 交互课程
 
-[在线学习](https://tonychouzju.github.io/EmbodiedFlowMatching-Course/) · [研究导读](https://tonychouzju.github.io/EmbodiedFlowMatching-Course/#/research) · [专题阅读路线](RESEARCH.md) · [项目案例](https://tonychouzju.github.io/EmbodiedFlowMatching-Course/#/5.1) · [训练实验](https://tonychouzju.github.io/EmbodiedFlowMatching-Course/#/6.1)
+[在线学习](https://tonychouzju.github.io/EmbodiedFlowMatching-Course/) · [全流程实战](https://tonychouzju.github.io/EmbodiedFlowMatching-Course/#/9.1) · [运行指南](WORKSHOP.md) · [研究导读](https://tonychouzju.github.io/EmbodiedFlowMatching-Course/#/research) · [专题阅读路线](RESEARCH.md) · [项目案例](https://tonychouzju.github.io/EmbodiedFlowMatching-Course/#/5.1) · [训练实验](https://tonychouzju.github.io/EmbodiedFlowMatching-Course/#/6.1)
 
-从一次桌面抓取出发，理解模型怎样把随机噪声变成连续的机器人动作。课程共 8 章 28 节，每节有实验、讲解和随堂题。可按顺序学习，也可以用 Ctrl / ⌘ + K 搜索，或从公式手册返回对应的课。
+从一次桌面抓取出发，理解模型怎样把随机噪声变成连续的机器人动作。课程共 9 章 34 节，每节有实验、讲解和随堂题。可按顺序学习，也可以用 Ctrl / ⌘ + K 搜索，或从公式手册返回对应的课。
 
 | 章节 | 主要问题 | 动手实验 |
 | --- | --- | --- |
@@ -14,6 +14,9 @@
 | [06 训练与部署](https://tonychouzju.github.io/EmbodiedFlowMatching-Course/#/6.1) | 如何检查生成分布和控制延迟？ | 浏览器梯度训练、NumPy 绕障任务、时间预算 |
 | [07 流匹配算法演进](https://tonychouzju.github.io/EmbodiedFlowMatching-Course/#/7.1) | 路径、配对、几何与步长如何改变生成？ | 研究时间线、双峰点云、最优运输、圆上短弧、区间平均速度 |
 | [08 工程加速与优化](https://tonychouzju.github.io/EmbodiedFlowMatching-Course/#/8.1) | 如何定位瓶颈、复用计算并衔接动作块？ | 延迟分位数、KV 缓存、编译成本、实时动作块、梯度路径 |
+| [09 具身流匹配全流程实战](https://tonychouzju.github.io/EmbodiedFlowMatching-Course/#/9.1) | 如何从一条示范走到机械臂抓取？ | π₀、π₀.₅、SmolVLA，张量切片、模型剖面、速度训练、采样与 3D 执行回放 |
+
+第九章的[运行指南](WORKSHOP.md)包含 NumPy 合成任务、openpi 的 JAX 形状追踪和 LeRobot 权重推理。每个步骤都可切换具体配置，在源码导读中定位固定版本的函数。3D 轨迹来自教学模型与运动学模拟。
 
 [研究导读](https://tonychouzju.github.io/EmbodiedFlowMatching-Course/#/research) 收录 20 篇论文、8 篇博客、10 个项目与代码入口、5 份课程及文档。按方法、作者、项目或节号搜索，点击标题查阅原文，点击节号进入相关实验。参考图均由课程重绘，相关实验标注了来源与改编方法。论文年份按首版预印本记录。
 
@@ -46,11 +49,22 @@ npm run preview -- --port 4173 --strictPort
 python -m pip install playwright
 python -m playwright install chromium
 python tests/browser.py http://127.0.0.1:4173/
+python tests/workshop_browser.py http://127.0.0.1:4173/
 ```
 
 有可用的系统 Chromium 时，测试会优先使用它。设置 `SCREENSHOT_DIR` 可保存两种尺寸的逐课截图。
 
 ## 独立实验
+
+### 具身流匹配工作台
+
+```bash
+python -m pip install numpy
+python public/flow_workshop.py --model all --task mint
+python public/flow_workshop.py --model pi05 --task purple --take 1
+```
+
+### 绕障策略
 
 ```bash
 python -m pip install numpy

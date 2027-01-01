@@ -50,4 +50,32 @@ export const practice: Record<string, Practice> = {
     code: 'python -m pip install numpy\npython cache_bench.py --prefix 256 --steps 1 --runs 50\npython cache_bench.py --prefix 256 --steps 8 --runs 50 --raw',
     download: 'cache_bench.py',
   },
+
+  '9.1': {
+    title: '第一次运行 · 用两条示范训练策略',
+    description:
+      '下载脚本并在同一目录打开终端。建议使用 Python 3.12。运行后检查三行配置对应的形状和最终坐标。把任务改为 purple，指尖最终的 y 坐标应该从 −19 变为 +19。输出的 trace.json 可用于逐步检查中间张量。',
+    language: 'Bash',
+    code: 'python -m pip install numpy\npython flow_workshop.py --model all --task mint\npython flow_workshop.py --model pi05 --task purple\npython flow_workshop.py --export trace.json',
+    download: 'flow_workshop.py',
+  },
+  '9.4': {
+    title: '实操 · 从合成样本换到官方数据',
+    description:
+      '在独立环境分别运行。openpi 先为选中的 LIBERO 配置计算统计，再从基础权重启动微调。LeRobot 加载 SO-100 数据并映射两路相机。下面是小规模检查，仍需相应依赖、模型下载、足够显存和新输出目录。完整命令与版本见指南。',
+    language: 'Bash',
+    code: '# openpi 仓库根目录\nCFG=pi05_libero  # 也可选 pi0_libero\nuv run scripts/compute_norm_stats.py --config-name "$CFG"\nuv run scripts/train.py "$CFG" --exp-name=flowlab_check --num-train-steps=20 --batch-size=4 --no-wandb-enabled\n\n# LeRobot 环境\nlerobot-train --policy.path=lerobot/smolvla_base --dataset.repo_id=lerobot/svla_so100_pickplace \\\n  --rename_map=\'{"observation.images.top":"observation.images.camera1","observation.images.wrist":"observation.images.camera2"}\' \\\n  --policy.push_to_hub=false --policy.device=cuda --batch_size=4 --steps=20 --output_dir=outputs/train/flowlab',
+    link: [
+      '查看环境准备、参数与验收条件',
+      'https://github.com/TonyChouZJU/EmbodiedFlowMatching-Course/blob/main/WORKSHOP.md',
+    ],
+  },
+  '9.5': {
+    title: '实操 · 用官方权重检查推理接口',
+    description:
+      '先按运行指南安装对应项目。使用 --shapes-only 可通过 JAX 追踪 openpi 的前缀、后缀、损失与采样输出形状，不加载检查点。权重推理使用随机图像，输出只用于核对接口。π₀ 需要指定已经微调的 pi0_libero 检查点，π₀.₅ 默认使用公开的 pi05_libero。SmolVLA 可加 --train-step 在内存里做一次合成梯度检查，不保存改动。',
+    language: 'Bash',
+    code: '# openpi 环境 · 无需权重\npython inspect_policy.py pi0 --shapes-only\npython inspect_policy.py pi05 --shapes-only\n\n# openpi 环境 · 加载匹配权重\npython inspect_policy.py pi0 --checkpoint /path/to/pi0_libero/checkpoint\npython inspect_policy.py pi05\n\n# LeRobot 环境\npython inspect_policy.py smolvla --device cpu --train-step',
+    download: 'inspect_policy.py',
+  },
 }

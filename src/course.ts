@@ -1,3 +1,4 @@
+import { workshop } from './workshop.ts'
 import { extensions } from './extensions.ts'
 export const chapters = [
   '直觉入门',
@@ -8,8 +9,9 @@ export const chapters = [
   '训练与部署',
   '流匹配算法演进',
   '工程加速与优化',
+  '具身流匹配全流程实战',
 ]
-export const levels = ['零基础', '基础', '进阶', '进阶', '实战', '实战', '进阶', '实战']
+export const levels = ['零基础', '基础', '进阶', '进阶', '实战', '实战', '进阶', '实战', '实战']
 export type Section = [title: string, paragraph: string, formula?: string, symbols?: string]
 export type Lesson = {
   id: string
@@ -612,6 +614,7 @@ export const lessons: Lesson[] = [
     ],
   },
   ...extensions,
+  ...workshop,
 ]
 
 export const chapterOf = (index: number) => Number(lessons[index].id.split('.')[0]) - 1

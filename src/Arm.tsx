@@ -5,7 +5,8 @@ import { armPoints } from './math'
 import { Move3d } from 'lucide-react'
 
 type Joints = ReturnType<typeof armPoints>
-function makeScene(host: HTMLDivElement) {
+export type Track = { frames: number[][]; purple: boolean }
+function makeScene(host: HTMLDivElement, track?: Track) {
   const canvas = document.createElement('canvas')
   const context = canvas.getContext('webgl2', { antialias: true, alpha: true })
   const renderer = context
@@ -53,9 +54,11 @@ function makeScene(host: HTMLDivElement) {
   }
   box(10, 2.5, 4.2, 0, -4.3, black)
   box(5, 0.55, 4.3, 0, -4.3, mint)
+  const fingers: T.Object3D[] = []
   for (const sign of [-1, 1]) {
     box(1.45, 5, 2.5, sign * 3.7, -7.8, silver)
     box(1.7, 2.5, 2.6, sign * 3.5, -10, black)
+    fingers.push(...claw.children.slice(-2))
   }
   scene.add(claw)
   const axis = new T.AxesHelper(16)
@@ -69,17 +72,62 @@ function makeScene(host: HTMLDivElement) {
     new T.LineDashedMaterial({ color: 0x54d9d3, dashSize: 1, gapSize: 1 }),
   )
   scene.add(point, down)
-  let az = 0.41,
+  const objects: T.Mesh[] = []
+  if (track) {
+    axis.visible = false
+    for (const [i, color] of [0x42f2cf, 0xb48aff].entries()) {
+      const cube = new T.Mesh(new T.BoxGeometry(6, 6, 6), new T.MeshPhongMaterial({ color, shininess: 38 }))
+      cube.position.set(44, 3, i ? -19 : 19)
+      scene.add(cube)
+      objects.push(cube)
+      const edge = new T.LineSegments(
+        new T.EdgesGeometry(cube.geometry),
+        new T.LineBasicMaterial({ color: 0xecffff, transparent: true, opacity: 0.55 }),
+      )
+      cube.add(edge)
+      const ring = new T.Mesh(
+        new T.RingGeometry(6, 6.65, 48),
+        new T.MeshBasicMaterial({
+          color,
+          opacity: i === Number(track.purple) ? 1 : 0.3,
+          transparent: true,
+          side: T.DoubleSide,
+        }),
+      )
+      ring.rotation.x = -Math.PI / 2
+      ring.position.set(44, 0.12, i ? -19 : 19)
+      scene.add(ring)
+    }
+    const nodes = track.frames
+      .map(([x, y, z]) => new T.Vector3(x, z, -y))
+      .filter((v, i, a) => !i || v.distanceTo(a[i - 1]) > 0.005)
+    const cyan = track.purple ? 0xbb9bff : 0x57ffeb
+    const curve = new T.CatmullRomCurve3(nodes)
+    const tube = new T.Mesh(
+      new T.TubeGeometry(curve, 72, 0.27, 7, false),
+      new T.MeshBasicMaterial({ color: cyan }),
+    )
+    scene.add(tube)
+    for (const pt of curve.getSpacedPoints(14)) {
+      const marker = new T.Mesh(
+        new T.SphereGeometry(0.55, 8, 6),
+        new T.MeshBasicMaterial({ color: 0xd6fff9 }),
+      )
+      marker.position.copy(pt)
+      scene.add(marker)
+    }
+  }
+  let az = track ? -0.64 : 0.41,
     elev = 0.36
   function render() {
     const ratio = host.clientWidth / Math.max(host.clientHeight, 1)
-    const s = Math.max(52, 78 / ratio)
+    const s = track ? Math.max(34, 46 / ratio) : Math.max(52, 78 / ratio)
     camera.left = -s * ratio
     camera.right = s * ratio
     camera.top = s
     camera.bottom = -s
     camera.updateProjectionMatrix()
-    const target = new T.Vector3(12, 28, 0)
+    const target = track ? new T.Vector3(23, 21, 0) : new T.Vector3(12, 28, 0)
     camera.position
       .set(Math.sin(az) * Math.cos(elev), Math.sin(elev), Math.cos(az) * Math.cos(elev))
       .multiplyScalar(190)
@@ -104,7 +152,7 @@ function makeScene(host: HTMLDivElement) {
     render()
   }
   return {
-    update(pts: Joints, yaw: number) {
+    update(pts: Joints, yaw: number, frame = 0) {
       const nodes = pts.map(([x, y, z]) => new T.Vector3(x, z, -y))
       const side = new T.Vector3(Math.sin((yaw * Math.PI) / 180), 0, Math.cos((yaw * Math.PI) / 180))
       joints.forEach((joint, i) =>
@@ -121,6 +169,15 @@ function makeScene(host: HTMLDivElement) {
       )
       claw.position.copy(nodes[2])
       claw.rotation.y = (yaw * Math.PI) / 180
+      if (track) {
+        const [x, y, z, gap] = track.frames[frame]
+        fingers.forEach((f, i) => {
+          f.position.x = (i < 2 ? -1 : 1) * (4.65 + 2 * gap)
+        })
+        const cube = objects[Number(track.purple)]
+        cube.position.set(44, 3, track.purple ? -19 : 19)
+        if (gap < 0.01) cube.position.set(x, z, -y)
+      }
       point.position.copy(nodes[2])
       point.position.y = 0
       down.geometry.dispose()
@@ -144,14 +201,25 @@ function makeScene(host: HTMLDivElement) {
   }
 }
 
-export default function Arm({ angles }: { angles: number[] }) {
+export default function Arm({
+  angles,
+  track,
+  frame = 0,
+}: {
+  angles: number[]
+  track?: Track
+  frame?: number
+}) {
   const host = useRef<HTMLDivElement>(null)
   const model = useRef<ReturnType<typeof makeScene> | null>(null)
   useEffect(() => {
-    model.current = makeScene(host.current!)
+    model.current = makeScene(host.current!, track)
     return () => model.current?.dispose()
-  }, [])
-  useEffect(() => model.current!.update(armPoints(angles[0], angles[1], angles[2]), angles[0]), [angles])
+  }, [track])
+  useEffect(
+    () => model.current!.update(armPoints(angles[0], angles[1], angles[2]), angles[0], frame),
+    [angles, frame, track],
+  )
   return (
     <div className="armStage">
       <div ref={host} className="armHost" role="img" aria-label="三维连杆运动学模型" />

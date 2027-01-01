@@ -172,6 +172,13 @@ export function Research({ go }: { go: (i: number) => void }) {
           </button>
         ))}
       </div>
+      <button className="chapterLink" onClick={() => enter('9.1')}>
+        <BookOpen size={18} />
+        <span>
+          第 09 章　具身流匹配全流程实战<small>π₀ · π₀.₅ · SmolVLA</small>
+        </span>
+        <ArrowRight size={18} />
+      </button>
       <div className="catalog-head">
         <h2>资料索引</h2>
         <label>

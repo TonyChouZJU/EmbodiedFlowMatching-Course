@@ -14,6 +14,7 @@ import {
 } from './math'
 import './lab.css'
 
+const Workshop = lazy(() => import('./Workshop'))
 const Arm = lazy(() => import('./Arm'))
 const aqua = '#51ecd5',
   violet = '#ad88ff',
@@ -810,7 +811,15 @@ export default function Lab({ id, title }: { id: string; title: string }) {
           <RotateCcw size={18} />
         </button>
       </header>
-      {Number(id) >= 7 ? <AdvancedLab id={id} key={key} /> : <Experiment id={id} key={key} />}
+      {id.startsWith('9.') ? (
+        <Suspense fallback={<div className="caption">正在准备实验…</div>}>
+          <Workshop stage={Number(id.slice(2)) - 1} key={key} />
+        </Suspense>
+      ) : Number(id) >= 7 ? (
+        <AdvancedLab id={id} key={key} />
+      ) : (
+        <Experiment id={id} key={key} />
+      )}
     </section>
   )
 }

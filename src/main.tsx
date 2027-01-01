@@ -524,7 +524,21 @@ function App() {
                 </section>
               ),
             )}
-            {idx === 0 && <Credits id={current.id} />}
+            {idx === 0 && (
+              <>
+                <Credits id={current.id} />
+                <button
+                  className="chapterLink"
+                  onClick={() => go(lessons.findIndex((l) => l.id === '9.1'))}
+                >
+                  <FlaskConical size={18} />
+                  <span>
+                    第 09 章　从一帧观测到一次抓取<small>π₀ · π₀.₅ · SmolVLA</small>
+                  </span>
+                  <ArrowRight size={18} />
+                </button>
+              </>
+            )}
             {current.code && <Code code={current.code} />}
             {project && (
               <section className="copy practicum">

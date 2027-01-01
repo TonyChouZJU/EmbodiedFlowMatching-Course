@@ -1,0 +1,524 @@
+.walkBar,
+.walkObjects,
+.walkObjects button,
+.walkRoute,
+.walkShapes,
+.walkCode,
+.walkCode > div,
+.walkFiles > div,
+.walkSpec span,
+.walkPlay,
+.walkLog > div,
+.walkView,
+.walkTag,
+.walkModel > div,
+.walkTrain > div:first-child {
+  display: flex;
+  align-items: center;
+}
+.walkBar {
+  padding: 13px 18px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.walkBar > span,
+.walkCode > div {
+  color: var(--muted);
+  font: 12px Jet;
+}
+.walkBar .choices {
+  gap: 4px;
+}
+.walkBar .choices button {
+  flex: auto;
+  min-width: 62px;
+  padding: 7px 13px;
+  font: 600 14px Inter;
+}
+.walkObjects {
+  margin-left: auto;
+  gap: 14px;
+}
+.walkObjects button {
+  font-size: 13px;
+  gap: 7px;
+  padding: 6px 1px;
+  color: var(--muted);
+}
+.walkObjects button[aria-pressed='true'] {
+  color: var(--text);
+  font-weight: 600;
+}
+.walkObjects i,
+.walkTag i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  display: block;
+}
+.walkObjects [aria-pressed='true'] i {
+  outline: 1px solid var(--sub);
+  outline-offset: 2px;
+}
+.walkRoute {
+  background: var(--side);
+  border-block: 1px solid var(--border);
+  padding-inline: 15px;
+}
+.walkRoute a {
+  position: relative;
+  flex: 1;
+  color: var(--muted);
+  font-size: 13px;
+  min-height: 41px;
+}
+.walkRoute a svg {
+  position: absolute;
+  right: -6px;
+  color: var(--border);
+}
+.walkRoute b {
+  font: 12px Jet;
+}
+.walkRoute .here,
+.walkRoute a:hover,
+.walkCode a,
+.walkFiles a,
+.walkLog > div:first-child b {
+  color: var(--mint);
+}
+.walkRoute .here:after {
+  position: absolute;
+  bottom: -1px;
+  content: '';
+  width: 64%;
+  height: 2px;
+  background: var(--mint);
+}
+.workshop .plot {
+  color: #ccd9ec;
+  min-height: 300px;
+  overflow: hidden;
+}
+.workshop .plot text {
+  font:
+    15px Jet,
+    Inter,
+    sans-serif;
+  fill: #aabbdb;
+}
+.workshop .knobs {
+  padding: 19px;
+  gap: 17px;
+  min-width: 0;
+}
+.workshop .knobs p {
+  font-size: 14px;
+  line-height: 1.7;
+}
+.workshop .readout {
+  padding: 11px 13px;
+}
+.workshop .readout b {
+  font:
+    14px Jet,
+    Inter,
+    sans-serif;
+  margin-top: 5px;
+}
+.walkView,
+.walkTag {
+  z-index: 1;
+  position: absolute;
+  top: 13px;
+  left: 15px;
+  border-radius: 7px;
+  background: #111a2bdb;
+  border: 1px solid #2c3d58;
+  gap: 2px;
+  padding: 3px;
+}
+.walkView button {
+  font: 12px Jet;
+  padding: 6px 9px;
+  gap: 6px;
+  border-radius: 4px;
+  color: #9eabc3;
+}
+.walkView [aria-pressed='true'] {
+  background: #253b4e;
+  color: #58ecd9;
+}
+.walkView + svg {
+  margin-top: 50px;
+}
+.walkTag {
+  left: auto;
+  right: 14px;
+  font-size: 12px;
+  gap: 7px;
+  padding: 7px 11px;
+  color: #a6f5ee;
+}
+.walkTag i {
+  border-radius: 50%;
+  width: 6px;
+  height: 6px;
+  background: #49ead7;
+  box-shadow: 0 0 8px #35ddc999;
+}
+.walkSpec {
+  display: grid;
+  gap: 10px;
+}
+.walkSpec span,
+.walkLog > div:first-child {
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--sub);
+}
+.walkSpec span b,
+.walkLog span b {
+  font: 13px Jet;
+  color: var(--text);
+}
+.walkPlay {
+  gap: 8px;
+}
+.walkPlay button {
+  font-size: 14px;
+  height: 38px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 0 11px;
+}
+.walkPlay button:first-child {
+  background: var(--turq);
+  color: #0f2521;
+  flex: 1;
+  font-weight: 650;
+}
+.walkPlay button:hover {
+  filter: brightness(1.1);
+}
+.walkShapes,
+.walkLog,
+.walkCode,
+.walkFiles {
+  border-top: 1px solid var(--border);
+  padding: 15px 20px;
+}
+.walkShapes {
+  background: var(--side);
+  gap: 4px;
+  justify-content: space-between;
+}
+.walkShapes span {
+  color: var(--muted);
+  font-size: 12px;
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+.walkShapes b {
+  display: block;
+  font: 13px Jet;
+  color: var(--copy);
+  margin-top: 6px;
+}
+.walkShapes span:not(:last-child):after {
+  content: '→';
+  position: absolute;
+  right: -6px;
+  top: 11px;
+  color: var(--muted);
+}
+.walkCode,
+.walkFiles > div {
+  gap: 10px 19px;
+  flex-wrap: wrap;
+}
+.walkCode > div,
+.walkCode a,
+.walkFiles a {
+  gap: 5px;
+  font-size: 13px;
+}
+.walkCode a:hover,
+.walkFiles a:hover {
+  text-decoration: underline;
+}
+.walkFiles summary {
+  font-size: 14px;
+  color: var(--mint);
+  cursor: pointer;
+}
+.walkFiles p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--sub);
+  margin-top: 10px;
+}
+.walkFiles pre {
+  margin: 15px 0;
+  padding: 14px;
+  background: var(--side);
+  color: var(--copy);
+  overflow-x: auto;
+  font: 13px/1.8 Jet;
+}
+.walkLog > div + div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+  gap: 9px;
+  margin: 10px 0;
+}
+.walkLog span {
+  font-size: 12px;
+  color: var(--sub);
+}
+.walkLog span b {
+  display: block;
+  margin-top: 4px;
+  color: var(--mint);
+}
+.walkModel,
+.walkTrain {
+  width: 100%;
+  max-width: 640px;
+  padding: 20px;
+}
+.walkModel > div,
+.walkTrain > div:first-child {
+  gap: 10px;
+  justify-content: center;
+}
+.walkModel > div button,
+.walkTrain > div > div {
+  color: #bdcce4;
+  background: #152338;
+  border: 1px solid #2a405e;
+  border-radius: 8px;
+  flex: 1;
+  font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 4px;
+  gap: 8px;
+  align-items: center;
+  min-width: 0;
+}
+.walkModel > div button b,
+.walkTrain b {
+  color: #b0c4e0;
+  font:
+    13px Jet,
+    Inter,
+    sans-serif;
+}
+.walkModel > div button:hover,
+.walkModel > div button[aria-pressed='true'] {
+  color: #62efda;
+  border-color: #55e7d4;
+  background: #143538;
+}
+.walkModel > div button[aria-pressed='true'] b {
+  color: #65efde;
+}
+.walkModel > div:last-child button {
+  max-width: 50%;
+}
+.walkModel > svg,
+.walkTrain > svg {
+  display: block;
+  width: 100%;
+}
+.walkTrain > div > div:first-child b {
+  color: #4eead6;
+}
+.walkTrain > div > div:last-child b {
+  color: #bb99ff;
+}
+.walkTrain > div > div:nth-child(2) {
+  border-color: #5584bd;
+}
+.walkTrain .walkMix {
+  background: #44ecd6;
+  height: 5px;
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 13px 0;
+}
+.walkMix i {
+  display: block;
+  background: #ae93ff;
+  height: 100%;
+  margin-left: auto;
+}
+.walkTrain svg {
+  max-height: 214px;
+}
+@media (max-width: 1150px) {
+  .walkBar > span {
+    display: none;
+  }
+  .walkModel {
+    padding: 14px;
+  }
+  .walkModel > div button b {
+    font-size: 11px;
+  }
+  .workshop .knobs {
+    padding: 14px;
+  }
+}
+@media (max-width: 740px) {
+  .walkBar {
+    gap: 10px;
+    padding: 12px 14px;
+  }
+  .walkBar .choices {
+    width: 100%;
+  }
+  .walkBar .choices button {
+    flex: 1;
+    padding: 9px;
+    font-size: 14px;
+  }
+  .walkBar > span {
+    display: block;
+    font-size: 11px;
+  }
+  .walkObjects {
+    gap: 10px;
+  }
+  .walkObjects button {
+    font-size: 12px;
+  }
+  .walkRoute {
+    padding: 0 4px;
+  }
+  .walkRoute a {
+    gap: 0;
+    font-size: 12px;
+    min-height: 39px;
+  }
+  .walkRoute b,
+  .walkRoute svg {
+    display: none;
+  }
+  .workshop .plot {
+    min-height: 205px;
+  }
+  .workshop .plot:has(.armStage) {
+    min-height: 279px;
+  }
+  .workshop .plot text {
+    font-size: 17px;
+  }
+  .workshop .knobs {
+    padding: 16px;
+    gap: 15px;
+  }
+  .walkSpec {
+    display: flex;
+    gap: 9px;
+    justify-content: space-between;
+  }
+  .walkSpec span {
+    flex-direction: column;
+    gap: 3px;
+    align-items: start;
+    font-size: 12px;
+  }
+  .walkSpec span b {
+    font-size: 12px;
+  }
+  .walkShapes {
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 14px;
+  }
+  .walkShapes span {
+    flex: 1 1 28%;
+  }
+  .walkShapes b {
+    font-size: 12px;
+  }
+  .walkShapes span:nth-child(3):after {
+    display: none;
+  }
+  .walkModel,
+  .walkTrain {
+    padding: 14px 9px;
+  }
+  .walkModel > div,
+  .walkTrain > div:first-child {
+    gap: 5px;
+  }
+  .walkModel > div button,
+  .walkTrain > div > div {
+    font-size: 12px;
+    padding: 9px 2px;
+  }
+  .walkModel > div button b {
+    font-size: 10.5px;
+    letter-spacing: -0.45px;
+  }
+  .walkCode,
+  .walkLog,
+  .walkFiles {
+    padding: 13px 15px;
+  }
+  .walkCode > div {
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 376px) {
+  .walkBar > span {
+    display: none;
+  }
+  .walkObjects {
+    margin: auto;
+  }
+  .walkSpec span b {
+    font-size: 11px;
+  }
+  .walkCode a {
+    font-size: 12px;
+  }
+}
+
+.walkModel > div > svg {
+  width: 18px;
+  flex: none;
+}
+.workshop .plot .walkModel text {
+  font-size: 15px;
+}
+@media (max-width: 374px) {
+  .walkModel > div button b {
+    font-size: 9px;
+  }
+}
+
+.walkFiles ol {
+  padding-left: 20px;
+  margin: 10px 0 0;
+  color: var(--sub);
+  font-size: 14px;
+  line-height: 1.75;
+}
+.walkFiles li + li {
+  margin-top: 7px;
+}
+.walkFiles li code {
+  font: 13px/1.8 Jet;
+  color: var(--copy);
+  background: var(--side);
+  padding: 2px 6px;
+  border-radius: 5px;
+  margin-right: 8px;
+  overflow-wrap: anywhere;
+}

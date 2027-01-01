@@ -577,3 +577,41 @@
     padding: 16px;
   }
 }
+
+.chapterLink {
+  display: flex;
+  width: 100%;
+  border-radius: 10px;
+  gap: 12px;
+  padding: 16px 18px;
+  margin: 22px 0;
+  background: var(--subtle);
+  border: 1px solid var(--border);
+  text-align: left;
+  color: var(--mint);
+  font-size: 15px;
+}
+.chapterLink span {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 18px;
+  margin-right: auto;
+}
+.chapterLink small {
+  font: 13px Jet;
+  color: var(--copy);
+}
+.chapterLink:hover {
+  border-color: var(--mint);
+}
+.portals + .chapterLink {
+  margin: -12px 0 26px;
+}
+@media (max-width: 740px) {
+  .chapterLink {
+    font-size: 14px;
+    padding: 13px;
+    gap: 9px;
+  }
+}

@@ -53,7 +53,7 @@ with sync_playwright() as p:
     page.keyboard.press('Enter')
     assert 'SmolVLA' in css('h1').inner_text()
     button('交互实验室').click()
-    assert css('.result').count() == 28
+    assert css('.result').count() == 34
     css('.result').first.click()
     button('取消收藏').click()
     css('.complete').click()
@@ -73,7 +73,7 @@ with sync_playwright() as p:
         page.goto(base+'#/1.1')
         css('.flow').wait_for()
         page.evaluate('window.scrollTo(0,0)')
-        for i in range(28):
+        for i in range(34):
             if i:
                 css('.readout').wait_for()
             if i==1:
@@ -128,7 +128,7 @@ with sync_playwright() as p:
             if i:
                 button('重置实验').click()
             css('footer .primary').click()
-        assert '28 / 28' in css('dialog h3').first.inner_text()
+        assert '34 / 34' in css('dialog h3').first.inner_text()
         button('关闭').click()
         if width==390:
             button('切换课程目录').click()
